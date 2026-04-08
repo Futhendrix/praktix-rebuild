@@ -1,0 +1,28 @@
+praktix-rebuild/
+│
+├── index.php                 # Homepage
+├── programs.php              # Programs listing page
+├── program-detail.php        # Single program detail page
+│
+├── config/
+│   └── database.php          # DB connection (you'll fill credentials here)
+│
+├── includes/
+│   ├── header.php            # Navbar (reusable)
+│   ├── footer.php            # Footer (reusable)
+│   └── functions.php         # Helper functions
+│
+├── css/
+│   └── style.css             # Custom styles + Bootstrap overrides
+│
+├── js/
+│   └── main.js               # Any custom JavaScript
+│
+├── assets/
+│   └── images/               # Program images go here
+│
+├── database/
+│   └── schema.sql            # Database setup script
+│
+├── README.md                 # Documentation
+└── .gitignore                # Git ignore file
