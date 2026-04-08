@@ -327,7 +327,7 @@ This is a demonstration project for educational purposes.
 
 ## 👨‍💻 Author
 
-Built by Nio as a technical evaluation project for Praktix.
+Built by Nii Ofei Dodoo as a technical evaluation project for Praktix.
 
 ---
 
