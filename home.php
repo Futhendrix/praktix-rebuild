@@ -762,50 +762,71 @@ $selected_program_id = $_GET['program'] ?? null;
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        function filterCategory(category) {
-            const url = category ? `?category=${category}` : '?';
-            window.location.href = url;
-        }
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        function openModal(id) {
-            const modal = new bootstrap.Modal(document.getElementById(`modal${id}`));
-            modal.show();
-        }
-
-        function openVideoModal(id) {
-            const modal = new bootstrap.Modal(document.getElementById(`modal${id}`));
-            modal.show();
-        }
-
-        // Smooth animations on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('fade-in');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.program-card').forEach(card => {
-            observer.observe(card);
+<script>
+    function openModal(id) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const modal = new bootstrap.Modal(document.getElementById(`modal${id}`), {
+            backdrop: 'static',
+            keyboard: false
         });
+        modal.show();
+        
+        // Prevent scroll to top
+        document.body.style.overflow = 'hidden';
+    }
 
-        // Highlight active category
-        document.querySelectorAll('.btn-category').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.btn-category').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-            });
+    function openVideoModal(id) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const modal = new bootstrap.Modal(document.getElementById(`modal${id}`), {
+            backdrop: 'static',
+            keyboard: false
         });
-    </script>
+        modal.show();
+        
+        // Prevent scroll to top
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Re-enable scroll when modal closes
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('hidden.bs.modal', function () {
+            document.body.style.overflow = 'auto';
+        });
+    });
+
+    // Smooth animations on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.program-card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // Highlight active category
+    document.querySelectorAll('.btn-category').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.btn-category').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
 </body>
 </html>
